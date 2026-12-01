@@ -4,10 +4,11 @@ A lightweight, zero-dependency Python package for fetching Mizo song lyrics from
 
 ## Features
 
-- No external dependencies (uses Python's standard library only)
+- Zero external dependencies (uses Python's standard library only)
 - Supports direct Kristian Hla Bu (KHB) hymn number lookup (e.g. `khb 1`, `khb1`, `kristian hla bu 1`)
-- Handles typos, missing artist names, and common Mizo shorthand (e.g. `bwite` for `bawihte`)
+- Handles typos, missing artist names, joined/split words (e.g. `ka chanloh tur`), and common Mizo shorthand (e.g. `bwite` for `bawihte`)
 - Matches songs by title, artist, cover artist, composer, or lyric lines
+- Clean stanza and line-break formatting ready for websites, apps, Telegram, and WhatsApp bots
 - Built-in in-memory caching for faster repeat lookups
 
 ## Installation
@@ -31,23 +32,17 @@ pip install --upgrade zohlathu
 ```python
 from zohlathu import get_lyrics
 
-song_name = "C. Sanga - Tawnmang Lasi"  # Replace with the song or artist you want to search
-result = get_lyrics(song_name)
+result = get_lyrics("C. Sanga - Tawnmang Lasi")
 
 if result:
-    response = (
-        f"{result['title']}\n\n"
-        f"{result['lyrics']}\n\n"
-        f"Source: {result['source_url']}"
-    )
-    print(response)
+    print(f"{result['title']}\n\n{result['lyrics']}\n\nSource: {result['source_url']}")
 else:
     print("Lyrics not found.")
 ```
 
 ### Searching Kristian Hla Bu (KHB)
 
-You can look up hymns directly by their KHB number using formats like `"khb 1"`, `"khb1"`, `"khb no 1"`, or `"kristian hla bu 1"`:
+Look up hymns directly by their KHB number using formats like `"khb 1"`, `"khb1"`, `"khb no 1"`, or `"kristian hla bu 1"`:
 
 ```python
 from zohlathu import get_lyrics
@@ -55,8 +50,7 @@ from zohlathu import get_lyrics
 hymn = get_lyrics("khb 1")
 
 if hymn:
-    print(f"{hymn['khb']} - {hymn['title']}\n")
-    print(hymn["lyrics"])
+    print(f"{hymn['khb']} - {hymn['title']}\n\n{hymn['lyrics']}")
 else:
     print("Hymn not found.")
 ```
@@ -81,16 +75,10 @@ else:
 from zohlathu import get_lyrics
 
 try:
-    song_name = "C. Sanga - Tawnmang Lasi"
-    result = get_lyrics(song_name)
+    result = get_lyrics("C. Sanga - Tawnmang Lasi")
 
     if result:
-        response = (
-            f"{result['title']}\n\n"
-            f"{result['lyrics']}\n\n"
-            f"Source: {result['source_url']}"
-        )
-        print(response)
+        print(f"{result['title']}\n\n{result['lyrics']}\n\nSource: {result['source_url']}")
     else:
         print("No matching lyrics found.")
 except ValueError as e:
